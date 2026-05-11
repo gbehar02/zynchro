@@ -1,0 +1,1611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TruLine Solar – Clean, Efficient, Modern Energy</title>
+  <meta name="description" content="TruLine Solar provides expert solar panel installation, battery storage, EV charger installation, and financing across NC, SC, and VA. Get your free consultation today." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* ── Reset & Base ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --navy:        #07091a;
+      --navy-mid:    #0d1225;
+      --navy-card:   #111827;
+      --navy-border: #1e2a45;
+      --green:       #22c55e;
+      --green-dark:  #16a34a;
+      --green-glow:  rgba(34,197,94,.18);
+      --cream:       #f1f5f9;
+      --muted:       #94a3b8;
+      --white:       #ffffff;
+      --grad-hero:   linear-gradient(135deg, #07091a 0%, #0d1a30 60%, #0a1f1a 100%);
+      --font-sans:   'Inter', sans-serif;
+      --font-head:   'Poppins', sans-serif;
+      --radius:      14px;
+      --transition:  .35s cubic-bezier(.4,0,.2,1);
+    }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: var(--font-sans);
+      background: var(--navy);
+      color: var(--cream);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    ul { list-style: none; }
+
+    /* ── Utility ── */
+    .container { width: min(1160px, 92%); margin: 0 auto; }
+    .section { padding: 96px 0; }
+    .section--alt { background: var(--navy-mid); }
+    .tag {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--green-glow); border: 1px solid rgba(34,197,94,.35);
+      color: var(--green); font-size: .78rem; font-weight: 600;
+      letter-spacing: .08em; text-transform: uppercase;
+      padding: 6px 14px; border-radius: 999px; margin-bottom: 18px;
+    }
+    .tag svg { width: 14px; height: 14px; flex-shrink: 0; }
+    .section-title {
+      font-family: var(--font-head);
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--white);
+      margin-bottom: 18px;
+    }
+    .section-title span { color: var(--green); }
+    .section-sub {
+      font-size: 1.05rem; color: var(--muted);
+      max-width: 580px; line-height: 1.75;
+    }
+    .section-header { margin-bottom: 56px; }
+    .section-header.center { text-align: center; }
+    .section-header.center .section-sub { margin: 0 auto; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-family: var(--font-sans); font-size: .95rem; font-weight: 600;
+      padding: 14px 28px; border-radius: 10px; cursor: pointer;
+      border: none; transition: var(--transition); white-space: nowrap;
+    }
+    .btn-primary {
+      background: var(--green); color: var(--navy);
+      box-shadow: 0 0 0 0 var(--green-glow);
+    }
+    .btn-primary:hover {
+      background: #16a34a; transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(34,197,94,.35);
+    }
+    .btn-outline {
+      background: transparent; color: var(--cream);
+      border: 1.5px solid var(--navy-border);
+    }
+    .btn-outline:hover {
+      border-color: var(--green); color: var(--green);
+      transform: translateY(-2px);
+    }
+    .btn svg { width: 18px; height: 18px; flex-shrink: 0; }
+
+    /* ── Scroll Animations ── */
+    .reveal {
+      opacity: 0; transform: translateY(36px);
+      transition: opacity .65s ease, transform .65s ease;
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+    .reveal-left  { opacity: 0; transform: translateX(-36px); transition: opacity .65s ease, transform .65s ease; }
+    .reveal-right { opacity: 0; transform: translateX(36px);  transition: opacity .65s ease, transform .65s ease; }
+    .reveal-left.visible, .reveal-right.visible { opacity: 1; transform: none; }
+
+    /* ── Navigation ── */
+    .nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      padding: 20px 0;
+      transition: background var(--transition), padding var(--transition), box-shadow var(--transition);
+    }
+    .nav.scrolled {
+      background: rgba(7,9,26,.92);
+      backdrop-filter: blur(18px) saturate(1.4);
+      -webkit-backdrop-filter: blur(18px) saturate(1.4);
+      padding: 14px 0;
+      box-shadow: 0 1px 0 var(--navy-border);
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .logo {
+      display: flex; align-items: center; gap: 12px;
+      font-family: var(--font-head); font-weight: 700;
+      font-size: 1.35rem; color: var(--white);
+    }
+    .logo-icon {
+      width: 38px; height: 38px;
+      background: var(--green); border-radius: 9px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .logo-icon svg { width: 22px; height: 22px; color: var(--navy); }
+    .logo span { color: var(--green); }
+    .nav-links {
+      display: flex; align-items: center; gap: 32px;
+    }
+    .nav-links a {
+      font-size: .9rem; font-weight: 500; color: var(--muted);
+      transition: color var(--transition); position: relative;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: -3px; left: 0; right: 0;
+      height: 2px; background: var(--green); border-radius: 2px;
+      transform: scaleX(0); transition: transform var(--transition);
+    }
+    .nav-links a:hover { color: var(--white); }
+    .nav-links a:hover::after { transform: scaleX(1); }
+    .nav-cta { display: flex; align-items: center; gap: 12px; }
+    .hamburger {
+      display: none; flex-direction: column; gap: 5px;
+      background: none; border: none; cursor: pointer; padding: 4px;
+    }
+    .hamburger span {
+      display: block; width: 24px; height: 2px;
+      background: var(--cream); border-radius: 2px;
+      transition: var(--transition);
+    }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+    .mobile-menu {
+      display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+      background: var(--navy); z-index: 999; padding-top: 90px;
+      flex-direction: column; align-items: center; gap: 32px;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      font-size: 1.25rem; font-weight: 600; color: var(--cream);
+      transition: color var(--transition);
+    }
+    .mobile-menu a:hover { color: var(--green); }
+
+    /* ── Hero ── */
+    .hero {
+      min-height: 100vh;
+      background: var(--grad-hero);
+      display: flex; align-items: center;
+      position: relative; overflow: hidden;
+      padding-top: 90px;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 60% 55% at 70% 40%, rgba(34,197,94,.07) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 40% at 20% 70%, rgba(34,197,94,.05) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 64px; align-items: center;
+    }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--green-glow); border: 1px solid rgba(34,197,94,.35);
+      color: var(--green); font-size: .78rem; font-weight: 600;
+      letter-spacing: .08em; text-transform: uppercase;
+      padding: 6px 14px; border-radius: 999px; margin-bottom: 24px;
+    }
+    .hero-eyebrow .dot { width: 7px; height: 7px; background: var(--green); border-radius: 50%; animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.5;transform:scale(.85)} }
+    .hero-title {
+      font-family: var(--font-head);
+      font-size: clamp(2.4rem, 5.5vw, 4rem);
+      font-weight: 800; line-height: 1.12;
+      color: var(--white); margin-bottom: 22px;
+    }
+    .hero-title .accent { color: var(--green); }
+    .hero-desc {
+      font-size: 1.1rem; color: var(--muted);
+      line-height: 1.8; margin-bottom: 36px; max-width: 520px;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 48px; }
+    .hero-stats {
+      display: flex; gap: 36px; flex-wrap: wrap;
+    }
+    .stat { display: flex; flex-direction: column; }
+    .stat-num {
+      font-family: var(--font-head); font-size: 1.9rem; font-weight: 700;
+      color: var(--white); line-height: 1;
+    }
+    .stat-label { font-size: .78rem; color: var(--muted); font-weight: 500; margin-top: 4px; }
+    .stat-divider { width: 1px; background: var(--navy-border); }
+
+    /* Hero visual */
+    .hero-visual { position: relative; display: flex; justify-content: center; }
+    .hero-card-main {
+      background: var(--navy-card); border: 1px solid var(--navy-border);
+      border-radius: 20px; padding: 28px 28px 24px;
+      width: 340px; box-shadow: 0 24px 60px rgba(0,0,0,.5);
+      position: relative; z-index: 2;
+    }
+    .hero-card-main::before {
+      content: ''; position: absolute; inset: -1px;
+      border-radius: 21px;
+      background: linear-gradient(135deg, rgba(34,197,94,.35), transparent 60%);
+      pointer-events: none; z-index: -1;
+    }
+    .card-label {
+      font-size: .72rem; font-weight: 600; color: var(--muted);
+      text-transform: uppercase; letter-spacing: .08em; margin-bottom: 14px;
+    }
+    .solar-dial {
+      width: 160px; height: 160px; margin: 0 auto 20px;
+      position: relative; display: flex; align-items: center; justify-content: center;
+    }
+    .solar-dial svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .dial-center {
+      text-align: center; position: relative; z-index: 1;
+    }
+    .dial-pct {
+      font-family: var(--font-head); font-size: 2rem; font-weight: 800; color: var(--white);
+      line-height: 1;
+    }
+    .dial-sub { font-size: .7rem; color: var(--muted); font-weight: 500; }
+    .card-row {
+      display: flex; justify-content: space-between;
+      padding: 10px 0; border-top: 1px solid var(--navy-border);
+    }
+    .card-row:first-of-type { border-top: none; }
+    .card-row span:first-child { font-size: .82rem; color: var(--muted); }
+    .card-row span:last-child { font-size: .82rem; color: var(--cream); font-weight: 600; }
+    .card-row .green { color: var(--green); }
+
+    .hero-badge {
+      position: absolute; background: var(--navy-card);
+      border: 1px solid var(--navy-border); border-radius: 12px;
+      padding: 12px 16px; display: flex; align-items: center; gap: 10px;
+      box-shadow: 0 8px 24px rgba(0,0,0,.4);
+      animation: float 4s ease-in-out infinite;
+    }
+    @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+    .hero-badge-1 { top: 10%; right: -28px; animation-delay: 0s; }
+    .hero-badge-2 { bottom: 15%; left: -28px; animation-delay: 2s; }
+    .badge-icon {
+      width: 36px; height: 36px; border-radius: 9px;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .badge-icon svg { width: 20px; height: 20px; }
+    .badge-icon.green { background: rgba(34,197,94,.15); color: var(--green); }
+    .badge-icon.blue  { background: rgba(59,130,246,.15); color: #60a5fa; }
+    .badge-text { font-size: .78rem; font-weight: 600; color: var(--white); line-height: 1.3; }
+    .badge-sub  { font-size: .68rem; color: var(--muted); }
+
+    /* ── Marquee / Logos ── */
+    .trust-bar { padding: 28px 0; border-top: 1px solid var(--navy-border); border-bottom: 1px solid var(--navy-border); overflow: hidden; }
+    .marquee-track { display: flex; gap: 56px; align-items: center; animation: marquee 28s linear infinite; width: max-content; }
+    @keyframes marquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+    .trust-item { display: flex; align-items: center; gap: 10px; white-space: nowrap; }
+    .trust-item svg { width: 22px; height: 22px; color: var(--green); flex-shrink: 0; }
+    .trust-item span { font-size: .85rem; font-weight: 600; color: var(--muted); }
+
+    /* ── About ── */
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
+    .about-img-wrap {
+      position: relative; border-radius: 20px; overflow: hidden;
+      aspect-ratio: 4/3;
+      background: var(--navy-card); border: 1px solid var(--navy-border);
+    }
+    .about-img-placeholder {
+      width: 100%; height: 100%;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 14px; padding: 40px;
+    }
+    .about-img-placeholder svg { width: 80px; height: 80px; color: var(--green); opacity: .5; }
+    .about-img-placeholder p { font-size: .8rem; color: var(--muted); text-align: center; }
+    .about-accent-bar {
+      position: absolute; bottom: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--green), transparent);
+    }
+    .values-list { margin-top: 32px; display: flex; flex-direction: column; gap: 16px; }
+    .value-item { display: flex; gap: 14px; align-items: flex-start; }
+    .value-icon {
+      width: 40px; height: 40px; border-radius: 10px; flex-shrink: 0;
+      background: var(--green-glow); border: 1px solid rgba(34,197,94,.25);
+      display: flex; align-items: center; justify-content: center;
+      margin-top: 2px;
+    }
+    .value-icon svg { width: 18px; height: 18px; color: var(--green); }
+    .value-text strong { display: block; font-size: .95rem; color: var(--white); margin-bottom: 3px; }
+    .value-text p { font-size: .85rem; color: var(--muted); line-height: 1.6; }
+
+    /* ── Services ── */
+    .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .service-card {
+      background: var(--navy-card); border: 1px solid var(--navy-border);
+      border-radius: var(--radius); padding: 32px 28px;
+      transition: var(--transition); position: relative; overflow: hidden;
+      cursor: default;
+    }
+    .service-card::before {
+      content: ''; position: absolute; inset: 0; border-radius: var(--radius);
+      background: linear-gradient(135deg, var(--green-glow), transparent);
+      opacity: 0; transition: opacity var(--transition);
+    }
+    .service-card:hover { transform: translateY(-6px); border-color: rgba(34,197,94,.4); box-shadow: 0 20px 50px rgba(0,0,0,.35); }
+    .service-card:hover::before { opacity: 1; }
+    .service-icon {
+      width: 52px; height: 52px; border-radius: 14px;
+      background: rgba(34,197,94,.12); border: 1px solid rgba(34,197,94,.2);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 20px; transition: var(--transition);
+    }
+    .service-card:hover .service-icon { background: rgba(34,197,94,.22); }
+    .service-icon svg { width: 26px; height: 26px; color: var(--green); }
+    .service-card h3 {
+      font-family: var(--font-head); font-size: 1.1rem; font-weight: 600;
+      color: var(--white); margin-bottom: 10px;
+    }
+    .service-card p { font-size: .88rem; color: var(--muted); line-height: 1.7; margin-bottom: 20px; }
+    .service-link {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: .83rem; font-weight: 600; color: var(--green);
+      transition: gap var(--transition);
+    }
+    .service-card:hover .service-link { gap: 10px; }
+    .service-link svg { width: 14px; height: 14px; }
+
+    /* ── Why Choose Us ── */
+    .why-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .why-card {
+      background: var(--navy-card); border: 1px solid var(--navy-border);
+      border-radius: var(--radius); padding: 28px 22px; text-align: center;
+      transition: var(--transition);
+    }
+    .why-card:hover { border-color: rgba(34,197,94,.4); transform: translateY(-4px); }
+    .why-num {
+      font-family: var(--font-head); font-size: 2.2rem; font-weight: 800;
+      color: var(--green); line-height: 1; margin-bottom: 8px;
+    }
+    .why-card h4 { font-size: .95rem; font-weight: 600; color: var(--white); margin-bottom: 8px; }
+    .why-card p { font-size: .82rem; color: var(--muted); line-height: 1.6; }
+
+    /* ── Process ── */
+    .process-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; position: relative; }
+    .process-steps::before {
+      content: ''; position: absolute;
+      top: 28px; left: calc(12.5% + 12px); right: calc(12.5% + 12px);
+      height: 2px;
+      background: linear-gradient(90deg, var(--green), rgba(34,197,94,.2));
+    }
+    .process-step { text-align: center; padding: 0 20px; position: relative; }
+    .step-num {
+      width: 56px; height: 56px; border-radius: 50%;
+      background: var(--green); color: var(--navy);
+      font-family: var(--font-head); font-size: 1.1rem; font-weight: 800;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 20px; position: relative; z-index: 1;
+      box-shadow: 0 0 0 8px rgba(34,197,94,.12);
+    }
+    .process-step h4 { font-size: 1rem; font-weight: 600; color: var(--white); margin-bottom: 8px; }
+    .process-step p { font-size: .82rem; color: var(--muted); line-height: 1.65; }
+
+    /* ── Financing ── */
+    .financing-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+    .financing-options { display: flex; flex-direction: column; gap: 16px; }
+    .fin-option {
+      background: var(--navy-card); border: 1px solid var(--navy-border);
+      border-radius: var(--radius); padding: 22px 22px;
+      display: flex; gap: 16px; align-items: flex-start;
+      transition: var(--transition);
+    }
+    .fin-option:hover { border-color: rgba(34,197,94,.35); }
+    .fin-icon {
+      width: 44px; height: 44px; border-radius: 10px; flex-shrink: 0;
+      background: rgba(34,197,94,.1); border: 1px solid rgba(34,197,94,.2);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .fin-icon svg { width: 22px; height: 22px; color: var(--green); }
+    .fin-option h4 { font-size: .97rem; font-weight: 600; color: var(--white); margin-bottom: 5px; }
+    .fin-option p { font-size: .83rem; color: var(--muted); line-height: 1.6; }
+    .financing-highlights {
+      background: var(--navy-card); border: 1px solid var(--navy-border);
+      border-radius: 18px; padding: 36px; position: sticky; top: 100px;
+    }
+    .financing-highlights h3 {
+      font-family: var(--font-head); font-size: 1.4rem; font-weight: 700;
+      color: var(--white); margin-bottom: 24px;
+    }
+    .highlight-item {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 14px 0; border-bottom: 1px solid var(--navy-border);
+    }
+    .highlight-item:last-of-type { border-bottom: none; }
+    .highlight-item span:first-child { font-size: .88rem; color: var(--muted); }
+    .highlight-item .hl-val {
+      font-size: .88rem; font-weight: 700; color: var(--white);
+    }
+    .highlight-item .hl-val.green { color: var(--green); }
+    .tax-badge {
+      margin-top: 24px; padding: 18px 20px;
+      background: rgba(34,197,94,.08); border: 1px solid rgba(34,197,94,.25);
+      border-radius: 12px; text-align: center;
+    }
+    .tax-badge .tax-pct {
+      font-family: var(--font-head); font-size: 2.8rem; font-weight: 800;
+      color: var(--green); line-height: 1;
+    }
+    .tax-badge p { font-size: .8rem; color: var(--muted); margin-top: 6px; }
+
+    /* ── Testimonials ── */
+    .testimonials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .testimonial-card {
+      background: var(--navy-card); border: 1px solid var(--navy-border);
+      border-radius: var(--radius); padding: 30px 26px;
+      transition: var(--transition);
+    }
+    .testimonial-card:hover { border-color: rgba(34,197,94,.3); transform: translateY(-4px); }
+    .stars { display: flex; gap: 4px; margin-bottom: 16px; }
+    .star { color: #facc15; font-size: 1rem; }
+    .testimonial-card blockquote {
+      font-size: .9rem; color: var(--cream); line-height: 1.75;
+      margin-bottom: 20px; font-style: italic;
+    }
+    .testimonial-author { display: flex; align-items: center; gap: 12px; }
+    .author-avatar {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--green), #0891b2);
+      display: flex; align-items: center; justify-content: center;
+      font-size: .85rem; font-weight: 700; color: var(--navy); flex-shrink: 0;
+    }
+    .author-info strong { display: block; font-size: .88rem; color: var(--white); }
+    .author-info span { font-size: .78rem; color: var(--muted); }
+
+    /* ── Locations ── */
+    .locations-intro { max-width: 640px; margin: 0 auto 48px; text-align: center; }
+    .locations-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .location-card {
+      background: var(--navy-card); border: 1px solid var(--navy-border);
+      border-radius: var(--radius); padding: 24px 20px;
+      display: flex; flex-direction: column; gap: 8px;
+      transition: var(--transition);
+    }
+    .location-card:hover { border-color: rgba(34,197,94,.4); transform: translateY(-3px); }
+    .location-state {
+      font-size: .68rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: .1em; color: var(--green); margin-bottom: 2px;
+    }
+    .location-city { font-size: .95rem; font-weight: 600; color: var(--white); }
+    .location-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); margin-top: 4px; }
+
+    /* ── CTA Banner ── */
+    .cta-banner {
+      background: linear-gradient(135deg, #0d1a14, #0a1a26);
+      border: 1px solid var(--navy-border);
+      border-radius: 24px; padding: 64px 56px;
+      text-align: center; position: relative; overflow: hidden;
+    }
+    .cta-banner::before {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(ellipse 60% 70% at 50% 50%, rgba(34,197,94,.07), transparent 70%);
+      pointer-events: none;
+    }
+    .cta-banner h2 {
+      font-family: var(--font-head); font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+      font-weight: 800; color: var(--white); margin-bottom: 16px; position: relative;
+    }
+    .cta-banner h2 span { color: var(--green); }
+    .cta-banner p { font-size: 1rem; color: var(--muted); margin-bottom: 36px; position: relative; }
+    .cta-actions { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; position: relative; }
+
+    /* ── Contact ── */
+    .contact-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 56px; align-items: start; }
+    .contact-info { display: flex; flex-direction: column; gap: 24px; }
+    .contact-item { display: flex; gap: 16px; align-items: flex-start; }
+    .contact-item-icon {
+      width: 44px; height: 44px; border-radius: 10px; flex-shrink: 0;
+      background: var(--green-glow); border: 1px solid rgba(34,197,94,.25);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .contact-item-icon svg { width: 20px; height: 20px; color: var(--green); }
+    .contact-item strong { display: block; font-size: .88rem; color: var(--white); margin-bottom: 3px; }
+    .contact-item a, .contact-item span { font-size: .88rem; color: var(--muted); }
+    .contact-item a:hover { color: var(--green); }
+    .social-links { display: flex; gap: 12px; margin-top: 8px; }
+    .social-link {
+      width: 40px; height: 40px; border-radius: 10px;
+      background: var(--navy-card); border: 1px solid var(--navy-border);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--muted); transition: var(--transition);
+    }
+    .social-link:hover { border-color: var(--green); color: var(--green); }
+    .social-link svg { width: 18px; height: 18px; }
+
+    /* Form */
+    .contact-form {
+      background: var(--navy-card); border: 1px solid var(--navy-border);
+      border-radius: 18px; padding: 36px;
+    }
+    .contact-form h3 {
+      font-family: var(--font-head); font-size: 1.35rem; font-weight: 700;
+      color: var(--white); margin-bottom: 24px;
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-group { display: flex; flex-direction: column; gap: 7px; margin-bottom: 16px; }
+    .form-group label { font-size: .82rem; font-weight: 500; color: var(--muted); }
+    .form-group input, .form-group select, .form-group textarea {
+      background: var(--navy-mid); border: 1px solid var(--navy-border);
+      border-radius: 9px; padding: 12px 14px; color: var(--cream);
+      font-family: var(--font-sans); font-size: .9rem;
+      transition: border-color var(--transition), box-shadow var(--transition);
+      outline: none; width: 100%;
+    }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      border-color: var(--green);
+      box-shadow: 0 0 0 3px rgba(34,197,94,.12);
+    }
+    .form-group input::placeholder, .form-group textarea::placeholder { color: #4b5563; }
+    .form-group select option { background: var(--navy-card); }
+    .form-group textarea { resize: vertical; min-height: 100px; }
+    .form-submit { width: 100%; justify-content: center; margin-top: 8px; padding: 15px; font-size: 1rem; }
+    .form-note { font-size: .75rem; color: var(--muted); text-align: center; margin-top: 10px; }
+
+    /* ── Footer ── */
+    .footer { background: #04060f; border-top: 1px solid var(--navy-border); padding: 64px 0 32px; }
+    .footer-grid { display: grid; grid-template-columns: 1.8fr 1fr 1fr 1.2fr; gap: 48px; margin-bottom: 48px; }
+    .footer-brand p { font-size: .88rem; color: var(--muted); line-height: 1.75; margin-top: 14px; margin-bottom: 20px; }
+    .footer-col h4 {
+      font-size: .82rem; font-weight: 700; color: var(--white);
+      text-transform: uppercase; letter-spacing: .08em; margin-bottom: 18px;
+    }
+    .footer-col ul { display: flex; flex-direction: column; gap: 10px; }
+    .footer-col ul a { font-size: .87rem; color: var(--muted); transition: color var(--transition); }
+    .footer-col ul a:hover { color: var(--green); }
+    .footer-contact-item { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 12px; }
+    .footer-contact-item svg { width: 16px; height: 16px; color: var(--green); margin-top: 2px; flex-shrink: 0; }
+    .footer-contact-item span, .footer-contact-item a { font-size: .85rem; color: var(--muted); }
+    .footer-contact-item a:hover { color: var(--green); }
+    .footer-bottom {
+      border-top: 1px solid var(--navy-border); padding-top: 24px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+    }
+    .footer-bottom p { font-size: .78rem; color: var(--muted); }
+    .footer-bottom-links { display: flex; gap: 20px; }
+    .footer-bottom-links a { font-size: .78rem; color: var(--muted); transition: color var(--transition); }
+    .footer-bottom-links a:hover { color: var(--green); }
+
+    /* ── Back to top ── */
+    .back-top {
+      position: fixed; bottom: 28px; right: 28px; z-index: 800;
+      width: 44px; height: 44px; border-radius: 12px;
+      background: var(--green); color: var(--navy);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 20px rgba(34,197,94,.4);
+      opacity: 0; pointer-events: none;
+      transition: opacity var(--transition), transform var(--transition);
+      cursor: pointer; border: none;
+    }
+    .back-top.show { opacity: 1; pointer-events: auto; }
+    .back-top:hover { transform: translateY(-3px); }
+    .back-top svg { width: 20px; height: 20px; }
+
+    /* ── Form success ── */
+    .form-success {
+      display: none; text-align: center; padding: 24px;
+    }
+    .form-success svg { width: 52px; height: 52px; color: var(--green); margin: 0 auto 14px; }
+    .form-success h4 { font-size: 1.2rem; font-weight: 700; color: var(--white); margin-bottom: 8px; }
+    .form-success p { font-size: .88rem; color: var(--muted); }
+
+    /* ── Responsive ── */
+    @media (max-width: 1024px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 56px; }
+      .hero-visual { display: none; }
+      .about-grid { grid-template-columns: 1fr; gap: 48px; }
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .why-grid { grid-template-columns: repeat(2, 1fr); }
+      .process-steps { grid-template-columns: repeat(2, 1fr); gap: 36px; }
+      .process-steps::before { display: none; }
+      .financing-grid { grid-template-columns: 1fr; }
+      .testimonials-grid { grid-template-columns: repeat(2, 1fr); }
+      .locations-grid { grid-template-columns: repeat(3, 1fr); }
+      .contact-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 36px; }
+    }
+    @media (max-width: 768px) {
+      .section { padding: 72px 0; }
+      .nav-links, .nav-cta .btn-outline { display: none; }
+      .hamburger { display: flex; }
+      .services-grid { grid-template-columns: 1fr; }
+      .why-grid { grid-template-columns: 1fr 1fr; }
+      .process-steps { grid-template-columns: 1fr 1fr; }
+      .testimonials-grid { grid-template-columns: 1fr; }
+      .locations-grid { grid-template-columns: repeat(2, 1fr); }
+      .form-row { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; gap: 36px; }
+      .cta-banner { padding: 48px 28px; }
+      .hero-stats { gap: 24px; }
+    }
+    @media (max-width: 480px) {
+      .why-grid { grid-template-columns: 1fr; }
+      .process-steps { grid-template-columns: 1fr; }
+      .locations-grid { grid-template-columns: 1fr 1fr; }
+      .hero-actions { flex-direction: column; }
+      .hero-actions .btn { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══ Navigation ══ -->
+<nav class="nav" id="nav">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="#" class="logo">
+        <div class="logo-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/>
+          </svg>
+        </div>
+        Tru<span>Line</span> Solar
+      </a>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#financing">Financing</a></li>
+        <li><a href="#locations">Locations</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="nav-cta">
+        <a href="tel:2523785705" class="btn btn-outline" style="padding:10px 18px;font-size:.85rem;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.62 3.38 2 2 0 0 1 3.6 1.18h3a2 2 0 0 1 2 1.72c.13 1 .37 1.99.72 2.94a2 2 0 0 1-.45 2.11L7.91 8.96a16 16 0 0 0 6.13 6.13l.95-.95a2 2 0 0 1 2.11-.45c.95.35 1.94.59 2.94.72A2 2 0 0 1 22 16.92z"/></svg>
+          (252) 378-5705
+        </a>
+        <a href="#contact" class="btn btn-primary" style="padding:10px 20px;font-size:.85rem;">Free Quote</a>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" class="mobile-link">About</a>
+  <a href="#services" class="mobile-link">Services</a>
+  <a href="#financing" class="mobile-link">Financing</a>
+  <a href="#locations" class="mobile-link">Locations</a>
+  <a href="#contact" class="mobile-link">Contact</a>
+  <a href="#contact" class="btn btn-primary">Get Free Quote</a>
+</div>
+
+<!-- ══ Hero ══ -->
+<section class="hero" id="home">
+  <div class="container">
+    <div class="hero-grid">
+      <div class="hero-content">
+        <div class="hero-eyebrow">
+          <div class="dot"></div>
+          NC · SC · VA — Serving the Southeast
+        </div>
+        <h1 class="hero-title">
+          Power Your Home<br>With <span class="accent">Clean Solar</span><br>Energy
+        </h1>
+        <p class="hero-desc">
+          TruLine Solar brings expert solar installation, battery storage, and EV charging to homes across the Carolinas and Virginia — with $0 upfront cost options and a 25-year warranty.
+        </p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn btn-primary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
+            Book Free Consultation
+          </a>
+          <a href="#services" class="btn btn-outline">
+            Explore Services
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat">
+            <span class="stat-num">$0</span>
+            <span class="stat-label">Upfront Cost Options</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat">
+            <span class="stat-num">30%</span>
+            <span class="stat-label">Federal Tax Credit</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat">
+            <span class="stat-num">25yr</span>
+            <span class="stat-label">Damage Warranty</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero Visual Card -->
+      <div class="hero-visual">
+        <div class="hero-card-main">
+          <div class="card-label">System Performance</div>
+          <div class="solar-dial">
+            <svg viewBox="0 0 160 160">
+              <circle cx="80" cy="80" r="66" fill="none" stroke="#1e2a45" stroke-width="10"/>
+              <circle cx="80" cy="80" r="66" fill="none" stroke="#22c55e" stroke-width="10"
+                stroke-dasharray="415" stroke-dashoffset="104"
+                stroke-linecap="round" transform="rotate(-90 80 80)"/>
+            </svg>
+            <div class="dial-center">
+              <div class="dial-pct">87%</div>
+              <div class="dial-sub">Efficiency</div>
+            </div>
+          </div>
+          <div class="card-row">
+            <span>Daily Output</span><span class="green">42.6 kWh</span>
+          </div>
+          <div class="card-row">
+            <span>Grid Export</span><span class="green">↑ 18.2 kWh</span>
+          </div>
+          <div class="card-row">
+            <span>Monthly Savings</span><span>$218</span>
+          </div>
+          <div class="card-row">
+            <span>CO₂ Offset</span><span>1.4 tons/yr</span>
+          </div>
+        </div>
+        <div class="hero-badge hero-badge-1">
+          <div class="badge-icon green">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <div>
+            <div class="badge-text">25-Year Warranty</div>
+            <div class="badge-sub">Certified Installation</div>
+          </div>
+        </div>
+        <div class="hero-badge hero-badge-2">
+          <div class="badge-icon blue">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M2 12h20"/></svg>
+          </div>
+          <div>
+            <div class="badge-text">1:1 Net Metering</div>
+            <div class="badge-sub">Available in Virginia</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ Trust Bar ══ -->
+<div class="trust-bar">
+  <div class="marquee-track" aria-hidden="true">
+    <!-- Set 1 -->
+    <div class="trust-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      <span>Certified Professional Installers</span>
+    </div>
+    <div class="trust-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      <span>25-Year Warranty</span>
+    </div>
+    <div class="trust-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+      <span>$0 Upfront Options</span>
+    </div>
+    <div class="trust-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2"/></svg>
+      <span>Residential Solar Experts</span>
+    </div>
+    <div class="trust-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      <span>NC · SC · VA Service Area</span>
+    </div>
+    <div class="trust-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+      <span>30% Federal Tax Credit (ITC)</span>
+    </div>
+    <div class="trust-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+      <span>Free Consultations</span>
+    </div>
+    <!-- Set 2 (duplicate for seamless loop) -->
+    <div class="trust-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      <span>Certified Professional Installers</span>
+    </div>
+    <div class="trust-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      <span>25-Year Warranty</span>
+    </div>
+    <div class="trust-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+      <span>$0 Upfront Options</span>
+    </div>
+    <div class="trust-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2"/></svg>
+      <span>Residential Solar Experts</span>
+    </div>
+    <div class="trust-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      <span>NC · SC · VA Service Area</span>
+    </div>
+    <div class="trust-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+      <span>30% Federal Tax Credit (ITC)</span>
+    </div>
+    <div class="trust-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+      <span>Free Consultations</span>
+    </div>
+  </div>
+</div>
+
+<!-- ══ About ══ -->
+<section class="section" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="reveal-left">
+        <div class="about-img-wrap">
+          <div class="about-img-placeholder">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>
+              <path d="M2 9h20"/>
+            </svg>
+            <p>Solar panel installation<br>across NC, SC &amp; VA</p>
+          </div>
+          <div class="about-accent-bar"></div>
+        </div>
+      </div>
+      <div class="reveal-right">
+        <div class="tag">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          About TruLine Solar
+        </div>
+        <h2 class="section-title">Education First.<br><span>People Always.</span></h2>
+        <p class="section-sub">
+          Based in Mooresville, NC, TruLine Solar was built on a simple belief: homeowners deserve honest information, not sales pressure. We educate first, so every decision you make is yours — informed and confident.
+        </p>
+        <div class="values-list">
+          <div class="value-item">
+            <div class="value-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+            </div>
+            <div class="value-text">
+              <strong>Education Over Sales</strong>
+              <p>We walk you through every option, cost, and incentive before you sign anything.</p>
+            </div>
+          </div>
+          <div class="value-item">
+            <div class="value-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+            </div>
+            <div class="value-text">
+              <strong>Real Savings, Real Impact</strong>
+              <p>Lower your bill and your carbon footprint — at the same time, with no compromise.</p>
+            </div>
+          </div>
+          <div class="value-item">
+            <div class="value-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <div class="value-text">
+              <strong>People-First Approach</strong>
+              <p>Your home, your goals, your timeline. We build custom solutions — not cookie-cutter packages.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ Services ══ -->
+<section class="section section--alt" id="services">
+  <div class="container">
+    <div class="section-header center">
+      <div class="tag" style="margin: 0 auto 18px;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+        Our Services
+      </div>
+      <h2 class="section-title">Everything Your Home Needs<br>to <span>Go Solar</span></h2>
+      <p class="section-sub">From panels to chargers to batteries — we handle the full clean energy journey for your home.</p>
+    </div>
+    <div class="services-grid">
+      <!-- Solar Panels -->
+      <div class="service-card reveal">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M2 9h20M12 3v14M2 14h20"/></svg>
+        </div>
+        <h3>Solar Panel Installation</h3>
+        <p>Custom-designed rooftop solar systems sized for your home's energy usage. Professional installation with premium panels built to last decades.</p>
+        <a href="#contact" class="service-link">
+          Get a Quote
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+      <!-- Battery Storage -->
+      <div class="service-card reveal" style="transition-delay:.08s">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><line x1="12" y1="12" x2="12" y2="16"/><line x1="10" y1="14" x2="14" y2="14"/></svg>
+        </div>
+        <h3>Energy Storage Solutions</h3>
+        <p>Battery backup systems keep your lights on when the grid goes down. Store excess solar energy and use it at night or during outages.</p>
+        <a href="#contact" class="service-link">
+          Learn More
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+      <!-- EV Charger -->
+      <div class="service-card reveal" style="transition-delay:.16s">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17H3a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v3"/><rect x="9" y="11" width="14" height="10" rx="2"/><path d="M13 11v-4"/><path d="M17 11v-4"/></svg>
+        </div>
+        <h3>EV Charger Installation</h3>
+        <p>Power your electric vehicle with clean energy right from your own roof. We install Level 2 home EV chargers integrated with your solar system.</p>
+        <a href="#contact" class="service-link">
+          Get Installed
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+      <!-- Financing -->
+      <div class="service-card reveal" style="transition-delay:.24s">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        </div>
+        <h3>Solar Financing</h3>
+        <p>We offer solar loans, leases, and power purchase agreements (PPAs) so you can start saving immediately with little to no money down.</p>
+        <a href="#financing" class="service-link">
+          See Options
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+      <!-- Maintenance -->
+      <div class="service-card reveal" style="transition-delay:.32s">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+        </div>
+        <h3>Solar Panel Maintenance</h3>
+        <p>Keep your system running at peak performance. We offer inspection, cleaning, monitoring, and repair services long after installation day.</p>
+        <a href="#contact" class="service-link">
+          Schedule Service
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+      <!-- Free Consultation -->
+      <div class="service-card reveal" style="transition-delay:.40s; border-color: rgba(34,197,94,.3);">
+        <div class="service-icon" style="background:rgba(34,197,94,.18);">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        </div>
+        <h3>Free Consultation</h3>
+        <p>Not sure where to start? Our zero-pressure consultations help you understand your options, costs, savings, and timeline — completely free.</p>
+        <a href="#contact" class="service-link">
+          Book Now — It's Free
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ Why Choose Us ══ -->
+<section class="section" id="why">
+  <div class="container">
+    <div class="section-header center">
+      <div class="tag" style="margin: 0 auto 18px;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        Why TruLine
+      </div>
+      <h2 class="section-title">Built for <span>Your Home.</span><br>Backed by the Numbers.</h2>
+      <p class="section-sub">Real benefits that make switching to solar a clear, confident decision.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card reveal">
+        <div class="why-num">$0</div>
+        <h4>Zero Upfront Cost</h4>
+        <p>Start saving from day one with our $0 down solar options — no large upfront investment required.</p>
+      </div>
+      <div class="why-card reveal" style="transition-delay:.08s">
+        <div class="why-num">30%</div>
+        <h4>Federal Tax Credit</h4>
+        <p>Claim the Investment Tax Credit (ITC) and significantly reduce your total system cost at tax time.</p>
+      </div>
+      <div class="why-card reveal" style="transition-delay:.16s">
+        <div class="why-num">25yr</div>
+        <h4>Damage Warranty</h4>
+        <p>Every installation is backed by a 25-year warranty — so your investment is fully protected long-term.</p>
+      </div>
+      <div class="why-card reveal" style="transition-delay:.24s">
+        <div class="why-num">1:1</div>
+        <h4>Net Metering (VA)</h4>
+        <p>Virginia homeowners receive full bill credit for every kilowatt-hour sent back to the grid.</p>
+      </div>
+      <div class="why-card reveal" style="transition-delay:.32s">
+        <div class="why-num">Fixed</div>
+        <h4>Rate Lock Plans</h4>
+        <p>Lock in your energy rate and never worry about utility price hikes again with our fixed-rate plans.</p>
+      </div>
+      <div class="why-card reveal" style="transition-delay:.40s">
+        <div class="why-num">$2.50</div>
+        <h4>Cost Per Watt</h4>
+        <p>Competitive pricing starting at $2.50/watt, with full residential systems ranging $10K–$30K.</p>
+      </div>
+      <div class="why-card reveal" style="transition-delay:.48s">
+        <div class="why-num">100%</div>
+        <h4>Custom Systems</h4>
+        <p>Every system is designed specifically for your roof, energy usage, and goals — no one-size packages.</p>
+      </div>
+      <div class="why-card reveal" style="transition-delay:.56s">
+        <div class="why-num">Free</div>
+        <h4>Consultation</h4>
+        <p>Zero-pressure free consultations with a real solar expert who educates first and sells second.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ Process ══ -->
+<section class="section section--alt" id="process">
+  <div class="container">
+    <div class="section-header center">
+      <div class="tag" style="margin: 0 auto 18px;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        How It Works
+      </div>
+      <h2 class="section-title">Go Solar in <span>4 Simple Steps</span></h2>
+      <p class="section-sub">From first call to flipping the switch — our streamlined process makes going solar easy.</p>
+    </div>
+    <div class="process-steps">
+      <div class="process-step reveal">
+        <div class="step-num">1</div>
+        <h4>Free Consultation</h4>
+        <p>We review your energy bills, roof condition, and goals. No pressure, no obligation — just honest answers.</p>
+      </div>
+      <div class="process-step reveal" style="transition-delay:.1s">
+        <div class="step-num">2</div>
+        <h4>Custom Design</h4>
+        <p>Our engineers design a system sized precisely for your home, maximizing production and savings.</p>
+      </div>
+      <div class="process-step reveal" style="transition-delay:.2s">
+        <div class="step-num">3</div>
+        <h4>Professional Install</h4>
+        <p>Certified installers complete the job efficiently, typically in 1–2 days, with zero mess left behind.</p>
+      </div>
+      <div class="process-step reveal" style="transition-delay:.3s">
+        <div class="step-num">4</div>
+        <h4>Start Saving</h4>
+        <p>We handle permits and utility connection. You watch your bill drop from the very first month.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ Financing ══ -->
+<section class="section" id="financing">
+  <div class="container">
+    <div class="section-header">
+      <div class="tag">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        Flexible Financing
+      </div>
+      <h2 class="section-title">Solar That Fits<br>Your <span>Budget</span></h2>
+      <p class="section-sub">Multiple financing paths mean there's a way for every homeowner to go solar — on their terms.</p>
+    </div>
+    <div class="financing-grid">
+      <div class="financing-options reveal-left">
+        <div class="fin-option">
+          <div class="fin-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+          </div>
+          <div>
+            <h4>Solar Loan</h4>
+            <p>Own your system outright with affordable monthly payments. Claim the full 30% federal tax credit and all long-term savings. Best option for maximizing ROI.</p>
+          </div>
+        </div>
+        <div class="fin-option">
+          <div class="fin-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+          </div>
+          <div>
+            <h4>Solar Lease</h4>
+            <p>We own and maintain the system — you simply pay a low fixed monthly lease and enjoy reduced electricity bills from day one.</p>
+          </div>
+        </div>
+        <div class="fin-option">
+          <div class="fin-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          </div>
+          <div>
+            <h4>Power Purchase Agreement (PPA)</h4>
+            <p>Pay only for the solar electricity your system produces — at a rate lower than your utility. $0 upfront, immediate savings, zero maintenance worries.</p>
+          </div>
+        </div>
+        <div class="fin-option">
+          <div class="fin-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <div>
+            <h4>Fixed Rate Plans</h4>
+            <p>Lock in your energy rate and shield yourself from future utility price increases — guaranteed stable solar payments for the life of your plan.</p>
+          </div>
+        </div>
+      </div>
+      <div class="financing-highlights reveal-right">
+        <h3>At-a-Glance Savings</h3>
+        <div class="highlight-item">
+          <span>Upfront Cost Options</span>
+          <span class="hl-val green">$0 Down</span>
+        </div>
+        <div class="highlight-item">
+          <span>Installation Fee</span>
+          <span class="hl-val green">$0</span>
+        </div>
+        <div class="highlight-item">
+          <span>Typical System Cost</span>
+          <span class="hl-val">$10,000 – $30,000</span>
+        </div>
+        <div class="highlight-item">
+          <span>Price Per Watt</span>
+          <span class="hl-val">$2.50 – $4.00</span>
+        </div>
+        <div class="highlight-item">
+          <span>Damage Warranty</span>
+          <span class="hl-val green">25 Years</span>
+        </div>
+        <div class="highlight-item">
+          <span>Net Metering (VA)</span>
+          <span class="hl-val green">1:1 Credit</span>
+        </div>
+        <div class="tax-badge">
+          <div class="tax-pct">30%</div>
+          <p>Federal Investment Tax Credit (ITC)<br>available to qualifying homeowners</p>
+        </div>
+        <a href="#contact" class="btn btn-primary" style="width:100%; justify-content:center; margin-top:20px;">
+          Explore My Savings
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ Testimonials ══ -->
+<section class="section section--alt" id="testimonials">
+  <div class="container">
+    <div class="section-header center">
+      <div class="tag" style="margin: 0 auto 18px;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        Customer Stories
+      </div>
+      <h2 class="section-title">Homeowners Are <span>Saving Big</span></h2>
+      <p class="section-sub">Real customers. Real results. See what going solar with TruLine has meant for families across NC, SC, and VA.</p>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card reveal">
+        <div class="stars">
+          <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+        </div>
+        <blockquote>"TruLine didn't push us into anything. They explained every option clearly and let us decide. Our electric bill dropped from $240/month to basically nothing. Couldn't be happier."</blockquote>
+        <div class="testimonial-author">
+          <div class="author-avatar">JM</div>
+          <div class="author-info">
+            <strong>James M.</strong>
+            <span>Charlotte, NC</span>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal" style="transition-delay:.1s">
+        <div class="stars">
+          <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+        </div>
+        <blockquote>"The installation crew was clean, fast, and professional. Done in a single day. Between the 30% tax credit and the solar loan, the numbers made total sense for our family."</blockquote>
+        <div class="testimonial-author">
+          <div class="author-avatar">SR</div>
+          <div class="author-info">
+            <strong>Sarah R.</strong>
+            <span>Richmond, VA</span>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal" style="transition-delay:.2s">
+        <div class="stars">
+          <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+        </div>
+        <blockquote>"We added the battery backup and EV charger at the same time. Our whole energy setup is powered by the sun now. TruLine made the whole process seamless from start to finish."</blockquote>
+        <div class="testimonial-author">
+          <div class="author-avatar">DL</div>
+          <div class="author-info">
+            <strong>David &amp; Linda K.</strong>
+            <span>Mooresville, NC</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ Locations ══ -->
+<section class="section" id="locations">
+  <div class="container">
+    <div class="locations-intro reveal">
+      <div class="tag" style="margin: 0 auto 18px;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        Service Areas
+      </div>
+      <h2 class="section-title">Serving <span>NC, SC &amp; VA</span></h2>
+      <p class="section-sub">From Charlotte to Richmond to Savannah — TruLine Solar brings expert installation and real savings to homeowners across the Southeast.</p>
+    </div>
+    <div class="locations-grid">
+      <div class="location-card reveal">
+        <div class="location-state">North Carolina</div>
+        <div class="location-city">Charlotte</div>
+        <div class="location-dot"></div>
+      </div>
+      <div class="location-card reveal" style="transition-delay:.05s">
+        <div class="location-state">North Carolina</div>
+        <div class="location-city">Mooresville</div>
+        <div class="location-dot"></div>
+      </div>
+      <div class="location-card reveal" style="transition-delay:.1s">
+        <div class="location-state">North Carolina</div>
+        <div class="location-city">Raleigh</div>
+        <div class="location-dot"></div>
+      </div>
+      <div class="location-card reveal" style="transition-delay:.15s">
+        <div class="location-state">North Carolina</div>
+        <div class="location-city">Durham</div>
+        <div class="location-dot"></div>
+      </div>
+      <div class="location-card reveal" style="transition-delay:.2s">
+        <div class="location-state">South Carolina</div>
+        <div class="location-city">Columbia</div>
+        <div class="location-dot"></div>
+      </div>
+      <div class="location-card reveal" style="transition-delay:.25s">
+        <div class="location-state">South Carolina</div>
+        <div class="location-city">Greenville</div>
+        <div class="location-dot"></div>
+      </div>
+      <div class="location-card reveal" style="transition-delay:.3s">
+        <div class="location-state">South Carolina</div>
+        <div class="location-city">Savannah Area</div>
+        <div class="location-dot"></div>
+      </div>
+      <div class="location-card reveal" style="transition-delay:.35s">
+        <div class="location-state">Virginia</div>
+        <div class="location-city">Richmond</div>
+        <div class="location-dot"></div>
+      </div>
+    </div>
+    <p style="text-align:center;margin-top:28px;font-size:.88rem;color:var(--muted);">
+      Not sure if we serve your area? <a href="#contact" style="color:var(--green);font-weight:600;">Contact us</a> — we're expanding regularly.
+    </p>
+  </div>
+</section>
+
+<!-- ══ CTA Banner ══ -->
+<section style="padding: 0 0 80px;">
+  <div class="container">
+    <div class="cta-banner reveal">
+      <h2>Ready to Start <span>Saving?</span></h2>
+      <p>Book your free, no-pressure consultation today. We'll show you exactly how much you can save — with real numbers, not estimates.</p>
+      <div class="cta-actions">
+        <a href="#contact" class="btn btn-primary" style="font-size:1rem;padding:15px 30px;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
+          Book Free Consultation
+        </a>
+        <a href="tel:2523785705" class="btn btn-outline" style="font-size:1rem;padding:15px 30px;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.62 3.38 2 2 0 0 1 3.6 1.18h3a2 2 0 0 1 2 1.72c.13 1 .37 1.99.72 2.94a2 2 0 0 1-.45 2.11L7.91 8.96a16 16 0 0 0 6.13 6.13l.95-.95a2 2 0 0 1 2.11-.45c.95.35 1.94.59 2.94.72A2 2 0 0 1 22 16.92z"/></svg>
+          Call (252) 378-5705
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ Contact ══ -->
+<section class="section section--alt" id="contact">
+  <div class="container">
+    <div class="section-header">
+      <div class="tag">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        Get in Touch
+      </div>
+      <h2 class="section-title">Get Your <span>Free Quote</span></h2>
+      <p class="section-sub">Fill out the form and we'll follow up within one business day. Or call us directly — real people answer.</p>
+    </div>
+    <div class="contact-grid">
+      <!-- Contact Info -->
+      <div class="contact-info reveal-left">
+        <div class="contact-item">
+          <div class="contact-item-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.62 3.38 2 2 0 0 1 3.6 1.18h3a2 2 0 0 1 2 1.72c.13 1 .37 1.99.72 2.94a2 2 0 0 1-.45 2.11L7.91 8.96a16 16 0 0 0 6.13 6.13l.95-.95a2 2 0 0 1 2.11-.45c.95.35 1.94.59 2.94.72A2 2 0 0 1 22 16.92z"/></svg>
+          </div>
+          <div>
+            <strong>Phone</strong>
+            <a href="tel:2523785705">(252) 378-5705</a>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </div>
+          <div>
+            <strong>Email</strong>
+            <a href="mailto:info@trulinesolar.com">info@trulinesolar.com</a>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div>
+            <strong>Headquarters</strong>
+            <span>Mooresville, NC</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <div>
+            <strong>Social Media</strong>
+            <div class="social-links">
+              <a href="https://facebook.com/TruLineSolar" class="social-link" target="_blank" rel="noopener" aria-label="Facebook">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+              </a>
+              <a href="https://instagram.com/truline_solar" class="social-link" target="_blank" rel="noopener" aria-label="Instagram">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+        <!-- Trust items -->
+        <div style="margin-top: 16px; background: var(--navy-card); border: 1px solid var(--navy-border); border-radius: 14px; padding: 22px 20px;">
+          <p style="font-size:.8rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:14px;">Our Promise</p>
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <div style="display:flex;align-items:center;gap:10px;">
+              <svg style="width:16px;height:16px;color:var(--green);flex-shrink:0;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              <span style="font-size:.84rem;color:var(--muted);">Zero-pressure consultation</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;">
+              <svg style="width:16px;height:16px;color:var(--green);flex-shrink:0;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              <span style="font-size:.84rem;color:var(--muted);">Respond within 1 business day</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;">
+              <svg style="width:16px;height:16px;color:var(--green);flex-shrink:0;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              <span style="font-size:.84rem;color:var(--muted);">Real savings analysis, not estimates</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;">
+              <svg style="width:16px;height:16px;color:var(--green);flex-shrink:0;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              <span style="font-size:.84rem;color:var(--muted);">Certified installers, always</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact Form -->
+      <div class="contact-form reveal-right">
+        <h3>Book Your Free Consultation</h3>
+        <div id="formWrap">
+          <form id="contactForm" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="firstName">First Name *</label>
+                <input type="text" id="firstName" name="firstName" placeholder="John" required />
+              </div>
+              <div class="form-group">
+                <label for="lastName">Last Name *</label>
+                <input type="text" id="lastName" name="lastName" placeholder="Smith" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="email">Email Address *</label>
+              <input type="email" id="email" name="email" placeholder="john@example.com" required />
+            </div>
+            <div class="form-group">
+              <label for="phone">Phone Number</label>
+              <input type="tel" id="phone" name="phone" placeholder="(704) 555-0100" />
+            </div>
+            <div class="form-group">
+              <label for="address">Home Address / City</label>
+              <input type="text" id="address" name="address" placeholder="Charlotte, NC" />
+            </div>
+            <div class="form-group">
+              <label for="interest">I'm Interested In</label>
+              <select id="interest" name="interest">
+                <option value="">Select a service…</option>
+                <option>Solar Panel Installation</option>
+                <option>Energy Storage / Battery Backup</option>
+                <option>EV Charger Installation</option>
+                <option>Solar Financing Options</option>
+                <option>Solar Panel Maintenance</option>
+                <option>Full Home Solar Package</option>
+                <option>General Questions</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="message">Anything else we should know?</label>
+              <textarea id="message" name="message" placeholder="Tell us about your home, current energy bill, or any questions…"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary form-submit">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+              Send My Request
+            </button>
+            <p class="form-note">Your information is kept private. We never spam or sell your data.</p>
+          </form>
+        </div>
+        <div class="form-success" id="formSuccess">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          <h4>We've Got Your Request!</h4>
+          <p>Thanks for reaching out. A TruLine Solar specialist will contact you within one business day to discuss your free consultation.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ Footer ══ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="logo">
+          <div class="logo-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/>
+            </svg>
+          </div>
+          Tru<span>Line</span> Solar
+        </a>
+        <p>Clean, efficient, modern energy for homes across North Carolina, South Carolina, and Virginia. Education first. People always.</p>
+        <div class="social-links">
+          <a href="https://facebook.com/TruLineSolar" class="social-link" target="_blank" rel="noopener" aria-label="Facebook">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+          </a>
+          <a href="https://instagram.com/truline_solar" class="social-link" target="_blank" rel="noopener" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#services">Solar Panel Installation</a></li>
+          <li><a href="#services">Energy Storage</a></li>
+          <li><a href="#services">EV Charger Installation</a></li>
+          <li><a href="#financing">Solar Financing</a></li>
+          <li><a href="#services">Solar Maintenance</a></li>
+          <li><a href="#contact">Free Consultation</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#why">Why TruLine</a></li>
+          <li><a href="#process">Our Process</a></li>
+          <li><a href="#testimonials">Reviews</a></li>
+          <li><a href="#locations">Service Areas</a></li>
+          <li><a href="#contact">Contact Us</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <div class="footer-contact-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.62 3.38 2 2 0 0 1 3.6 1.18h3a2 2 0 0 1 2 1.72c.13 1 .37 1.99.72 2.94a2 2 0 0 1-.45 2.11L7.91 8.96a16 16 0 0 0 6.13 6.13l.95-.95a2 2 0 0 1 2.11-.45c.95.35 1.94.59 2.94.72A2 2 0 0 1 22 16.92z"/></svg>
+          <a href="tel:2523785705">(252) 378-5705</a>
+        </div>
+        <div class="footer-contact-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          <a href="mailto:info@trulinesolar.com">info@trulinesolar.com</a>
+        </div>
+        <div class="footer-contact-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span>Mooresville, NC<br>Serving NC · SC · VA</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 TruLine Solar. All rights reserved.</p>
+      <div class="footer-bottom-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#contact">Get a Quote</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Back to Top -->
+<button class="back-top" id="backTop" aria-label="Back to top">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+</button>
+
+<script>
+  // ── Nav scroll effect ──
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 40);
+    document.getElementById('backTop').classList.toggle('show', window.scrollY > 400);
+  }, { passive: true });
+
+  // ── Back to top ──
+  document.getElementById('backTop').addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  // ── Mobile menu ──
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('open');
+    mobileMenu.classList.toggle('open');
+    document.body.style.overflow = mobileMenu.classList.contains('open') ? 'hidden' : '';
+  });
+  document.querySelectorAll('.mobile-link, .mobile-menu .btn').forEach(link => {
+    link.addEventListener('click', () => {
+      hamburger.classList.remove('open');
+      mobileMenu.classList.remove('open');
+      document.body.style.overflow = '';
+    });
+  });
+
+  // ── Scroll reveal ──
+  const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  revealEls.forEach(el => io.observe(el));
+
+  // ── Staggered children ──
+  document.querySelectorAll('.services-grid, .why-grid, .testimonials-grid, .locations-grid').forEach(grid => {
+    grid.querySelectorAll(':scope > *').forEach((card, i) => {
+      if (!card.style.transitionDelay) {
+        card.style.transitionDelay = `${i * 0.08}s`;
+      }
+    });
+  });
+
+  // ── Contact form ──
+  document.getElementById('contactForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const firstName = document.getElementById('firstName').value.trim();
+    const email = document.getElementById('email').value.trim();
+    if (!firstName || !email) {
+      const missing = !firstName
+        ? document.getElementById('firstName')
+        : document.getElementById('email');
+      missing.focus();
+      missing.style.borderColor = '#ef4444';
+      missing.style.boxShadow = '0 0 0 3px rgba(239,68,68,.12)';
+      setTimeout(() => {
+        missing.style.borderColor = '';
+        missing.style.boxShadow = '';
+      }, 2000);
+      return;
+    }
+    document.getElementById('formWrap').style.display = 'none';
+    document.getElementById('formSuccess').style.display = 'block';
+    this.reset();
+  });
+
+  // ── Active nav link highlighting ──
+  const sections = document.querySelectorAll('section[id], div[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 120) current = s.id;
+    });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === `#${current}` ? 'var(--white)' : '';
+    });
+  }, { passive: true });
+</script>
+</body>
+</html>
